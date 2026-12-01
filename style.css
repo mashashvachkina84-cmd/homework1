@@ -20,12 +20,10 @@ body {
 }
 
 .header {
-    max-width: 1440px;
-    width: 100%;
-    margin: 0 auto;
     background-color: #E1FF8F;
     color: #202027;
-    padding: 196px 120px 246px 120px;
+    padding-top: 196px;
+    padding-bottom: 246px;
     overflow: hidden;
     background-image: 
         url('img/header-stars.svg'),
@@ -75,7 +73,7 @@ body {
     margin-bottom: 48px;
 }
 
-.header__text-bold {
+.header__accent {
     font-weight: 600;
     font-style: normal;
     font-size: 24px;
@@ -84,7 +82,7 @@ body {
     vertical-align: middle;
 }
 
-.mob-br {
+.header__br_mobile {
     display: none;
 }
 
@@ -110,13 +108,8 @@ body {
 }
 
 .games {
-    max-width: 1440px;
-    width: 100%;
-    margin: 0 auto;
     padding-top: 94px;
-    padding-right: 120px;
     padding-bottom: 50px;
-    padding-left: 119px;
     overflow: hidden;
     background-image: 
         url('img/games-star-big.svg'),
@@ -152,8 +145,39 @@ body {
 .games__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
-    align-items: stretch;
+    column-gap: 32px;
+    grid-auto-rows: 1px;
+    align-items: start;
+}
+
+.game-card:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1 / 506;
+}
+
+.game-card:nth-child(4) {
+    grid-column: 1;
+    grid-row: 506 / 1089;
+}
+
+.game-card:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1 / 545;
+}
+
+.game-card:nth-child(5) {
+    grid-column: 2;
+    grid-row: 545 / 1089;
+}
+
+.game-card:nth-child(3) {
+    grid-column: 3;
+    grid-row: 1 / 506;
+}
+
+.game-card:nth-child(6) {
+    grid-column: 3;
+    grid-row: 506 / 1089;
 }
 
 .game-card {
@@ -206,17 +230,19 @@ body {
 }
 
 .mini-games {
-    max-width: 1440px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 46px 120px 144px 120px;
+    padding-top: 46px;
+    padding-bottom: 144px;
     background-image: 
         url('img/games-star-small-1.svg'),
-        url('img/games-star-small-2.svg');
+        url('img/games-star-small-2.svg'),
+        url('img/games-star-small-3.svg'),
+        url('img/games-star-small-4.svg');
     background-repeat: no-repeat;
     background-position: 
         right 124px top 93px,
-        right 52px top 126px;
+        right 52px top 126px,
+        right 65px bottom 65px,
+        right 151px bottom 45px;
 }
 
 .mini-games__title {
@@ -309,6 +335,25 @@ body {
     color: #202027;
 }
 
+.footer {
+    height: 150px;
+    background-color: #BDED35;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+}
+
+.footer__text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #000000;
+    text-align: center;
+}
+
 @media (max-width: 1200px) {
     .center {
         padding-left: 32px;
@@ -316,7 +361,8 @@ body {
     }
 
     .header {
-        padding: 140px 32px 160px 32px;
+        padding-top: 140px;
+        padding-bottom: 160px;
         background-position:
             right -100px top -40px,
             40px 60px,
@@ -342,13 +388,14 @@ body {
     }
 
     .header__text,
-    .header__text-bold {
+    .header__accent {
         font-size: 20px;
         line-height: 28px;
     }
 
     .games {
-        padding: 72px 32px 64px 32px;
+        padding-top: 72px;
+        padding-bottom: 64px;
         background-position:
             right -80px top 40px,
             16px 85%,
@@ -372,7 +419,15 @@ body {
 
     .games__grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px;
+        column-gap: 24px;
+        row-gap: 24px;
+        grid-auto-rows: auto;
+        align-items: stretch;
+    }
+
+    .game-card:nth-child(n) {
+        grid-column: auto;
+        grid-row: auto;
     }
 
     .game-card__title {
@@ -381,7 +436,8 @@ body {
     }
 
     .mini-games {
-        padding: 48px 32px 80px 32px;
+        padding-top: 48px;
+        padding-bottom: 80px;
         background-position:
             right 40px top 40px,
             right 20px top 75px;
@@ -439,7 +495,8 @@ body {
         min-height: 700px;
         background-color: #E1FF8F;
         color: #202027;
-        padding: 147px 16px 182px 17px;
+        padding-top: 147px; 
+        padding-bottom: 182px;
         text-align: center;
         background-image: 
             url('img/header-stars.svg'),
@@ -449,11 +506,11 @@ body {
             url('img/star-4.svg');
         background-repeat: no-repeat;
         background-position:
-            right -12px top -42px,   /* 1. Большая звезда справа сверху */
-            37px 97px,               /* 2. Левая зелёная звезда */
-            91px 64px,               /* 3. Левая маленькая звезда */
-            right 85px bottom 125px, /* 4. Потерявшаяся маленькая звезда (18x18) */
-            right 34px bottom 79px;  /* 5. Нижняя правая звезда (39x41) */
+            right -12px top -42px,
+            37px 97px,
+            91px 64px,
+            right 85px bottom 125px,
+            right 34px bottom 79px;
         background-size:
             245px auto,
             35px auto,
@@ -476,7 +533,7 @@ body {
     }
 
     .header__title br,
-    .mob-br {
+    .header__br_mobile {
         display: inline;
     }
 
@@ -484,12 +541,12 @@ body {
         display: none;
     }
 
-    .header__text .mob-br {
-        display: inline;
-    }
+.header__text .header__br_mobile {
+    display: inline;
+}
 
     .header__text,
-    .header__text-bold {
+    .header__accent {
         font-size: 16px;
         line-height: 20px;
     }
@@ -516,13 +573,13 @@ body {
     }
 
     .mini-games {
-        padding: 48px 16px 48px 16px;
+        padding-top: 48px; 
+        padding-bottom: 10px;
         background-image: none;
     }
     .mini-games__title {
         font-weight: 700;
         font-size: 40px;
-
         line-height: 49px;
         color: #FFFFFF;
         margin-bottom: 24px;
@@ -591,5 +648,14 @@ body {
     .mini-card__button:hover {
         background-color: #202027;
         color: #FFFFFF;
+    }
+
+    .footer {
+        height: 100px;
+    }
+
+    .footer__text {
+        font-size: 16px;
+        line-height: 20px;
     }
 }
